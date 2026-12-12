@@ -4016,51 +4016,36 @@ void HistoryInner::showContextMenu(QContextMenuEvent *e, bool showFromTouch) {
 }
 
 bool HistoryInner::hasCopyRestriction(HistoryItem *item) const {
-	return !_peer->allowsForwarding() || (item && item->forbidsForward());
+	return false;
 }
 
 bool HistoryInner::hasCopyMediaRestriction(
 		not_null<HistoryItem*> item) const {
-	return hasCopyRestriction(item) || item->forbidsSaving();
+	return false;
 }
 
 bool HistoryInner::showCopyRestriction(HistoryItem *item) {
-	if (!hasCopyRestriction(item)) {
-		return false;
-	}
-	_controller->showToast(_peer->isBroadcast()
-		? tr::lng_error_nocopy_channel(tr::now)
-		: _peer->isUser()
-		? tr::lng_error_nocopy_user(tr::now)
-		: tr::lng_error_nocopy_group(tr::now));
-	return true;
+	return false;
 }
 
 bool HistoryInner::showCopyMediaRestriction(not_null<HistoryItem*> item) {
-	if (!hasCopyMediaRestriction(item)) {
-		return false;
-	}
-	_controller->showToast(_peer->isBroadcast()
-		? tr::lng_error_nocopy_channel(tr::now)
-		: _peer->isUser()
-		? tr::lng_error_nocopy_user(tr::now)
-		: tr::lng_error_nocopy_group(tr::now));
-	return true;
+	return false;
 }
 
 bool HistoryInner::hasCopyRestrictionForSelected() const {
-	if (hasCopyRestriction()) {
-		return true;
-	}
-	for (const auto &item : _selected) {
-		if (item && item->forbidsForward()) {
-			return true;
-		}
-	}
-	const auto textItem = hasSelectedText()
-		? _selectedTextItem
-		: _widgetSelection->item();
-	return textItem && textItem->forbidsForward();
+	// if (hasCopyRestriction()) {
+	// 	return true;
+	// }
+	// for (const auto &item : _selected) {
+	// 	if (item && item->forbidsForward()) {
+	// 		return true;
+	// 	}
+	// }
+	// const auto textItem = hasSelectedText()
+	// 	? _selectedTextItem
+	// 	: _widgetSelection->item();
+	// return textItem && textItem->forbidsForward();
+	return false;
 }
 
 bool HistoryInner::showCopyRestrictionForSelected() {
